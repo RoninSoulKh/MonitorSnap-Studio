@@ -1,0 +1,118 @@
+MonitorSnap Studio v1.8.4.1217 — Windows 10/11 x64
+=================================================
+Before launch: exit the older MonitorSnap instance from the system tray.
+Run the new GUI EXE directly, no command line / install / extra runtime.
+Default keys Ctrl+F9 (copy), Ctrl+F10 (PNG+copy), Ctrl+F11 (record/stop).
+Settings > Hotkeys supports one primary key plus up to four modifiers.
+
+Monitor names (1.8.4)
+---------------------
+The source card uses the Windows display driver/EDID friendly model name.
+When the retail brand is not exposed, type a custom name in the monitor
+label field and click outside it. The source card and footer use that name.
+It is saved locally per display when Windows supplies a monitor interface ID.
+Clear the field and click outside it to restore automatic detection.
+No network lookup or telemetry is used.
+
+Localization (1.8.3)
+------------------
+English, Ukrainian, German and Polish are embedded in the app and setup.
+The setup opens a compact English Select language dialog with a single
+dark in-window language picker (English by default). Continue opens the full
+installation window in the chosen language. Back returns to language choice
+without losing the entered path or installation options. Successful installation writes [Studio] Language to
+%LOCALAPPDATA%\MonitorSnap\settings.ini, keeping other settings intact.
+The portable executable defaults to English if no language was saved.
+Settings > Language changes the app immediately, including tray UI; the
+choice is persisted. An update through setup applies the chosen language.
+Native Windows file-picker chrome follows the Windows display language.
+Translations are maintained in src/i18n/translations.c and installer/setup-lang.h in EN/UK/DE/PL
+order. No separate translation download or network is required.
+Tested: all four setup choices write the expected language value to the
+same configuration path the app reads. The app smoke test renders all
+four languages, changes the active language and checks preference writes.
+The language heading is 19 logical px; the install heading is unchanged.
+Real Windows font metrics and dialogs still need visual verification.
+
+Editor update (1.8.3)
+------------------
+Non-destructive annotations: arrows, lines, brush, rectangles, ellipses,
+pixelation, text, and imported images remain editable in the current canvas.
+Use the Select/pointer button next to + to choose and move an existing mark.
+Drawing tools create annotations even when the drag starts over an imported
+image or another annotation. Visible resize handles remain usable;
+arrow/line endpoint handles change length and direction. Other marks have
+corner handles. Change a selected mark or the next mark using the slider or exact numeric
+field (Enter or focus loss). Stroke width: 1–64 px for arrows, lines, brush,
+rectangles and ellipses; pixelation: 2–80 px; text size: 8–300 px, subject
+to image bounds. Fill and text style remain separate controls.
+The main toolbar uses larger anti-aliased vector icons and labeled Add and
+Select tools. Settings use flat radio options, switches and action rows. Delete removes the selected object; Ctrl+Z restores it.
+Images can be positioned and resized before and after Enter confirmation.
+Export flattens everything to PNG/JPEG/BMP/TIFF/static GIF. The native
+screenshot itself is retained while editing; the pixelation is not permanent
+until export, so share the exported image rather than an editing session.
+64 marks, 64 image imports per capture, 32 text objects, bounded Undo.
+Settings > General enables/disables current-user Windows startup. The
+--tray argument opens the app in the notification area when available.
+
+Appearance (1.8.3)
+------------------
+Settings content is centered and bounded to 900 logical px, with vertical
+centering at larger window sizes. Recording, General and Language have
+separate vector navigation icons.
+Settings > Appearance: three theme previews, six accent swatches and four
+Fold icon previews. Choice is saved locally and applied to the active window,
+in-app logo and tray. A separate recording icon indicates REC. Default EXE,
+installer and installed shortcuts use Original Fold. No network features
+are included. See README.md for privacy policy and planned features.
+
+Setup
+-----
+Build both executables with python3 scripts/build.py from the project root.
+The installer embeds the exact portable executable; no network required.
+A dark setup screen allows typing a local installation folder or browsing.
+Default: %LOCALAPPDATA%\Programs\MonitorSnap Studio unless already installed.
+Select a writable folder (no admin elevation). Existing installations can
+be relocated after confirmation; the old folder and other files are retained.
+Setup creates a Start Menu shortcut, optional Desktop shortcut and opt-in autostart.
+The installed app can be removed via Windows Settings > Installed apps.
+Close the running instance using the tray menu before install/uninstall.
+Uninstall keeps screenshots, videos and preferences. No elevation required.
+The setup and application are unsigned; SmartScreen may warn.
+A temporary uninstall helper is used to remove the installed uninstaller;
+Windows may retain the temporary helper until cleanup.
+
+Validation: app smoke tests (all four audio modes) and installer smoke tests
+(install, removal and uninstall dispatch) simulate Win32 API calls on Linux.
+The 1.8 tests also exercise exact width/size entry, slider dragging, vector
+icon calls, English default and all four dropdown selections.
+They do not replace testing the interaction and rendering on real Windows.
+The installer smoke output payload was byte-for-byte identical to portable.
+Test commands (from the project root):
+python3 scripts/build.py
+python3 scripts/test.py
+Tests compile the mock harnesses in build/tests, run all four app and setup
+language/audio variants, validate AVI decoding with FFmpeg, compare installer
+payload to portable app, and test both uninstall modes.
+
+Choose sources before recording; enabled sources may be muted/unmuted during
+recording, but a new source must be enabled before the next recording.
+AVI/MJPEG with optional mixed 48 kHz 16-bit stereo PCM audio.
+Target 10/15/20/30/45/60 FPS, 720p or 1080p. Actual FPS depends on PC.
+Software capture; 60 FPS is not guaranteed. No network or unattended capture.
+Output: Windows Pictures known folder / MonitorSnap.
+Use folder or Open last video buttons to access AVI (last path is remembered).
+Recording stops at 30 min / 1.75 GB / index limit, capture error or manual stop.
+The capture uses visible screen pixels, not hidden or protected window contents.
+One monitor: monitor information is shown, no selector. Multiple monitors:
+selected display is respected. Capture path retains cursor-flicker fix.
+
+Build: python3 scripts/build.py (Linux GCC, binutils, Python 3, Pillow).
+The actual executable was tested with a simulated Windows/GDI+/WASAPI host.
+Test: python3 scripts/test.py (also requires FFmpeg).
+0 no sound; 1 system; 2 microphone; 3 both. Test exercises UI, text,
+palette, shortcuts, selected monitor, undo, live preview, recording,
+clickable theme previews, relocated record control, and GDI+ control drawing.
+Generated synthetic AVI files decode using FFmpeg. Real Windows UI, driver,
+capture quality/performance, microphones and audio hardware were not verified.
